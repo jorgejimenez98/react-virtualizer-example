@@ -5,14 +5,13 @@ import { Tabs, TabsContent } from "@/components/ui/tabs"
 import { Header } from "@/components/layout/header"
 import { Sidebar } from "@/components/layout/sidebar"
 import { ExampleContent } from "@/components/examples/example-content"
-import { generateUsers, generateProducts } from "@/lib/data-generator"
+import { generateUsers } from "@/lib/data-generator"
 
 export default function VirtualizationGuide() {
   const [activeExample, setActiveExample] = useState("tanstack-cards")
   const [activeView, setActiveView] = useState<"preview" | "code">("preview")
 
   const users = generateUsers(50000)
-  const products = generateProducts(25000)
 
   return (
     <div className="min-h-screen bg-background">

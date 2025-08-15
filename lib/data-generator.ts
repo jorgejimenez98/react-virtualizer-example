@@ -72,37 +72,6 @@ export function generateUsers(count = 50000): User[] {
   return users
 }
 
-export function generateProducts(count = 50000): Product[] {
-  if (cachedProducts && cachedProducts.length >= count) {
-    return cachedProducts.slice(0, count)
-  }
-
-  console.log(` Generating ${count} fake products...`)
-  const products: Product[] = []
-
-  // Set seed for consistent data across renders
-  faker.seed(54321)
-
-  for (let i = 0; i < count; i++) {
-    products.push({
-      id: faker.string.uuid(),
-      name: faker.commerce.productName(),
-      description: faker.commerce.productDescription(),
-      price: Number.parseFloat(faker.commerce.price()),
-      category: faker.commerce.department(),
-      brand: faker.company.name(),
-      image: faker.image.url({ width: 300, height: 300 }),
-      inStock: faker.datatype.boolean(),
-      rating: faker.number.float({ min: 1, max: 5, fractionDigits: 1 }),
-      reviews: faker.number.int({ min: 0, max: 1000 }),
-      createdAt: faker.date.past({ years: 2 }),
-    })
-  }
-
-  cachedProducts = products
-  console.log(` Generated ${count} products successfully`)
-  return products
-}
 
 // Utility function to simulate API delay
 export function simulateApiDelay(ms = 100): Promise<void> {
@@ -115,11 +84,4 @@ export function getPaginatedUsers(page: number, pageSize = 20): User[] {
   const startIndex = page * pageSize
   const endIndex = startIndex + pageSize
   return allUsers.slice(startIndex, endIndex)
-}
-
-export function getPaginatedProducts(page: number, pageSize = 20): Product[] {
-  const allProducts = generateProducts()
-  const startIndex = page * pageSize
-  const endIndex = startIndex + pageSize
-  return allProducts.slice(startIndex, endIndex)
 }
